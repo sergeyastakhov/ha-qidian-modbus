@@ -14,6 +14,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 from modbus_connection import ModbusExceptionError, ModbusTimeoutError
 from modbus_connection.mock import WriteEvent
+from pytest_homeassistant_custom_component.syrupy import HomeAssistantSnapshotExtension
 from qidian_modbus_library import MeasurementUnit
 from syrupy.assertion import SnapshotAssertion
 
@@ -352,4 +353,4 @@ async def test_entity_states_snapshot(
             "disabled": record.disabled_by is not None,
             "category": record.entity_category,
         }
-    assert snapshot == summary
+    assert snapshot.use_extension(HomeAssistantSnapshotExtension) == summary
