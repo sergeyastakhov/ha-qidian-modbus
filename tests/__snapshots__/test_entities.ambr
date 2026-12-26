@@ -1,0 +1,51 @@
+# serializer version: 1
+# name: test_entity_states_snapshot
+  dict({
+    'measurement': dict({
+      'attributes': dict({
+        <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'distance',
+        <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Pressure/Level Sensor (192.0.2.10:502 #1) Measured value',
+        <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+        <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfLength.CENTIMETERS: 'cm'>,
+      }),
+      'category': None,
+      'disabled': False,
+      'state': '1.7',
+    }),
+    'save_settings': dict({
+      'attributes': dict({
+        <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Pressure/Level Sensor (192.0.2.10:502 #1) Save settings',
+      }),
+      'category': <EntityCategory.CONFIG: 'config'>,
+      'disabled': False,
+      'state': 'unknown',
+    }),
+    'value_float': dict({
+      'attributes': dict({
+      }),
+      'category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+      'disabled': True,
+      'state': None,
+    }),
+    'value_int': dict({
+      'attributes': dict({
+      }),
+      'category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+      'disabled': True,
+      'state': None,
+    }),
+    'zero_offset': dict({
+      'attributes': dict({
+        <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Pressure/Level Sensor (192.0.2.10:502 #1) Zero offset',
+        <NumberEntityCapabilityAttribute.MAX: 'max'>: 3276.7,
+        <NumberEntityCapabilityAttribute.MIN: 'min'>: -3276.8,
+        <NumberEntityCapabilityAttribute.MODE: 'mode'>: <NumberMode.BOX: 'box'>,
+        <NumberEntityCapabilityAttribute.STEP: 'step'>: 0.1,
+        <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfLength.CENTIMETERS: 'cm'>,
+      }),
+      'category': <EntityCategory.CONFIG: 'config'>,
+      'disabled': False,
+      'state': '0.0',
+    }),
+  })
+# ---

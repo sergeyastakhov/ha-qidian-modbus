@@ -1,0 +1,31 @@
+{
+  "domain": "qidian_modbus",
+  "name": "Qidian Modbus",
+  "categories": [
+    "sensors"
+  ],
+  "codeowners": [
+    "@sergeyastakhov"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "modbus"
+  ],
+  "dependencies": [
+    "modbus"
+  ],
+  "documentation": "https://github.com/sergeyastakhov/ha-qidian-modbus#readme",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/sergeyastakhov/ha-qidian-modbus/issues",
+  "loggers": [
+    "qidian_modbus_library",
+    "modbus_connection",
+    "tmodbus"
+  ],
+  "quality_scale": "bronze",
+  "requirements": [
+    "qidian-modbus-library==0.1.0"
+  ],
+  "version": "0.1.0"
+}

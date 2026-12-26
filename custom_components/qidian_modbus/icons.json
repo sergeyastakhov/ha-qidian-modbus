@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "sensor": {
+      "measurement": {
+        "default": "mdi:gauge"
+      },
+      "value_int": {
+        "default": "mdi:counter"
+      },
+      "value_float": {
+        "default": "mdi:decimal"
+      }
+    },
+    "number": {
+      "zero_offset": {
+        "default": "mdi:tune-vertical"
+      }
+    },
+    "button": {
+      "save_settings": {
+        "default": "mdi:content-save-outline"
+      }
+    }
+  }
+}

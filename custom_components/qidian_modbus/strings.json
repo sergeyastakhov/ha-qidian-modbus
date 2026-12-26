@@ -1,0 +1,143 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "menu_options": {
+          "serial": "Serial port (Modbus RTU)",
+          "tcp": "Modbus TCP"
+        }
+      },
+      "serial": {
+        "title": "Connect over a serial port",
+        "data": {
+          "device": "Serial port",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "device": "Local serial port, or a port shared over the network by a serial proxy.",
+          "baudrate": "Must match the bus speed configured on the sensor.",
+          "parity": "Must match the sensor; the factory setting is no parity.",
+          "unit_id": "Address of this sensor on the bus, 1 to 255."
+        }
+      },
+      "tcp": {
+        "title": "Connect over Modbus TCP",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the sensor or its Modbus TCP gateway.",
+          "port": "Modbus TCP port, 502 unless the gateway says otherwise.",
+          "unit_id": "Address of this sensor on the bus, 1 to 255."
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "menu_options": {
+          "reconfigure_serial": "Serial port (Modbus RTU)",
+          "reconfigure_tcp": "Modbus TCP"
+        }
+      },
+      "reconfigure_serial": {
+        "title": "Change serial connection",
+        "data": {
+          "device": "Serial port",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "device": "Local serial port, or a port shared over the network by a serial proxy.",
+          "baudrate": "Must match the bus speed configured on the sensor.",
+          "parity": "Must match the sensor.",
+          "unit_id": "Address of this sensor on the bus, 1 to 255."
+        }
+      },
+      "reconfigure_tcp": {
+        "title": "Change network connection",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the sensor or its Modbus TCP gateway.",
+          "port": "Modbus TCP port, 502 unless the gateway says otherwise.",
+          "unit_id": "Address of this sensor on the bus, 1 to 255."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the sensor at {link}, address {address}. Check the connection settings and its address on the bus.",
+      "device_rejected_check": "The device at {link}, address {address}, refused the verification read of register {register}. Check that this is a Qidian sensor and that the link settings are right.",
+      "port_used_by_yaml_hub": "The port {link} is held by the modbus setup in configuration.yaml (hub \"{hub}\"). That setup keeps the port to itself, so this sensor cannot share it: remove it from the YAML entry, or use a different port here.",
+      "port_held_elsewhere": "This port is already open as {held}. Home Assistant tells apart the paths it is given, so the same device under two names looks like two ports. Use {held} here, or in the existing Modbus entry instead of {link}.",
+      "port_missing": "Serial device {link} is not there. Pick the port the sensor is wired to: the list shows the serial ports the system has right now.",
+      "cannot_open_link": "Could not open {link}. Check that it exists, is not busy with another program, and that its settings match. If the same port is also named in a `modbus:` entry in configuration.yaml, remove it there first: a YAML setup holds the port where this check cannot see it.",
+      "connection_conflict": "Another integration already uses {link}. Stop it or choose another link.",
+      "not_qidian": "The device at {link}, address {address}, answered but its Settings and State do not look like a Qidian sensor. Check the address and link settings."
+    },
+    "abort": {
+      "already_configured": "This sensor is already configured.",
+      "reconfigure_successful": "Connection settings updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling",
+        "description": "Choose how often Home Assistant reads State from this Qidian sensor. Settings are read on the first update and then together with a State update when at least one minute has passed.",
+        "data": {
+          "scan_interval": "State poll interval"
+        },
+        "data_description": {
+          "scan_interval": "Whole seconds, from 5 to 300. The default is 15 seconds."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "measurement": {
+        "name": "Measured value"
+      },
+      "value_int": {
+        "name": "Integer value"
+      },
+      "value_float": {
+        "name": "Floating-point value"
+      }
+    },
+    "number": {
+      "zero_offset": {
+        "name": "Zero offset"
+      }
+    },
+    "button": {
+      "save_settings": {
+        "name": "Save settings"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_zero_offset": {
+      "message": "The zero offset is not valid for the current sensor scale."
+    },
+    "zero_offset_not_stored": {
+      "message": "The sensor stored {stored} instead of {requested}."
+    },
+    "device_rejected": {
+      "message": "The sensor refused the request."
+    },
+    "no_answer": {
+      "message": "The sensor did not answer."
+    },
+    "save_accepted": {
+      "message": "The sensor accepted the save command."
+    }
+  }
+}

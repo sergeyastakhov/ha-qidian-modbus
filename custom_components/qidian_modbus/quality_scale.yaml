@@ -1,0 +1,121 @@
+rules:
+  action-setup:
+    status: exempt
+    comment: The integration registers no actions; it exposes sensors, a number and Save.
+  appropriate-polling:
+    status: done
+    comment: State interval is selectable 5–300 seconds with default 15; Settings are read only with State and at most once a minute.
+  brands:
+    status: done
+    comment: A neutral Qidian mark is included in brand/; no official logo was available with a confirmed source.
+  common-modules:
+    status: done
+    comment: Shared entity identity lives in entity.py, link helpers in helpers.py and polling in coordinator.py.
+  config-flow:
+    status: done
+    comment: Both Modbus transports and the poll period are configured through the UI.
+  config-flow-test-coverage:
+    status: done
+    comment: The config-flow tests cover the menu, both transports, validation errors and reconfigure; branch coverage is 100%.
+  dependency-transparency:
+    status: done
+    comment: Protocol parsing and register access are delegated to qidian-modbus-library==0.1.0, pinned in manifest.json.
+  docs-actions:
+    status: exempt
+    comment: The integration exposes no actions.
+  docs-high-level-description:
+    status: done
+    comment: README describes the Qidian QDY30A integration and its scope.
+  docs-installation-instructions:
+    status: done
+    comment: README explains installation through Marketplace and manual copying.
+  docs-removal-instructions:
+    status: done
+    comment: README explains removal of the config entry.
+  docs-configuration-parameters:
+    status: done
+    comment: README documents RTU/TCP settings, address range and the State poll interval.
+  docs-installation-parameters:
+    status: done
+    comment: README explains the installer parameters and their defaults.
+  entity-event-setup:
+    status: exempt
+    comment: Values are polled through the coordinator; there are no device events.
+  entity-unique-id:
+    status: done
+    comment: Entity ids use the config-entry id and a stable key and survive address and link changes.
+  has-entity-name:
+    status: done
+    comment: The entity base uses the device name and per-entity translations.
+  runtime-data:
+    status: done
+    comment: The coordinator is stored in entry.runtime_data behind a typed alias.
+  test-before-configure:
+    status: done
+    comment: The flow reads Settings and State through a temporary unit before creating an entry.
+  test-before-setup:
+    status: done
+    comment: The first coordinator refresh raises ConfigEntryNotReady when the device stays silent.
+  unique-config-entry:
+    status: done
+    comment: The unique id is the normalised link plus the bus address.
+  config-entry-unloading:
+    status: done
+    comment: Platforms are unloaded and the shared modbus connection is left open.
+  diagnostics:
+    status: done
+    comment: Diagnostics include versions, link and polling settings, last error, typed State/Settings and raw registers with endpoints redacted.
+  entity-unavailable:
+    status: done
+    comment: Entities become unavailable after three consecutive failed State polls.
+  log-when-unavailable:
+    status: done
+    comment: The coordinator logs one warning on loss and one info on recovery.
+  parallel-updates:
+    status: done
+    comment: PARALLEL_UPDATES is zero in every platform; the coordinator serialises requests and writes.
+  reauthentication-flow:
+    status: exempt
+    comment: Modbus has no credentials; the connection is changed through reconfigure.
+  reconfiguration-flow:
+    status: done
+    comment: Reconfigure validates a new link and transport, then reloads the same entry.
+  test-coverage:
+    status: done
+    comment: The full suite covers 97.59% of statements and branches; config_flow.py is at 100%.
+  entity-disabled-by-default:
+    status: done
+    comment: The integer and floating diagnostic sensors are disabled by default.
+  entity-category:
+    status: done
+    comment: Zero offset and Save use config; the raw value sensors use diagnostic.
+  entity-device-class:
+    status: done
+    comment: Supported units use HA device classes; unsupported pressure units stay without a class and are not converted.
+  entity-translations:
+    status: done
+    comment: Every entity has a translation key in strings.json and both translation files.
+  exception-translations:
+    status: done
+    comment: Setup, write and notification text uses translated keys and matching placeholders.
+  icon-translations:
+    status: done
+    comment: icons.json maps every entity translation key to an MDI icon.
+  integration-owner:
+    status: done
+    comment: Listed in codeowners.
+  device-classes:
+    status: exempt
+    comment: No custom device classes are introduced.
+  docs-known-limitations:
+    status: done
+    comment: README lists the read/write scope, QDY30A-B status and unsupported pressure units.
+  docs-troubleshooting:
+    status: done
+    comment: README has a troubleshooting section.
+  docs-data-update:
+    status: done
+    comment: README describes State polling and the Settings minute window.
+  repair-issues:
+    status: exempt
+    comment: The integration has no repair flow in this release.
