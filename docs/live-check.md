@@ -46,5 +46,6 @@ The Home Assistant integration itself has not yet been checked live.
 11. Save the report under `docs/live-checks/` with date, HA/library versions, model and
     deviations. Do not mark release 0.1.0 released before this report exists.
 
-Known limits for the first check: QDY30A-B is not expected to be available; its Modbus
-interface has not been verified. The protocol has no model or firmware register.
+Known limits for the first check: QDY30A-B and QDW90A are not expected to be available;
+their Modbus interfaces have not been tested here. The protocol has no model or firmware
+register. QDY30A is one example of a sensor using the protocol, not the only possible one.

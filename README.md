@@ -2,21 +2,35 @@
 
 # Qidian Modbus for Home Assistant
 
-Home Assistant integration for **Qidian QDY30A** pressure and level sensors over Modbus RTU
-or a Modbus TCP gateway. It uses the published `qidian-modbus-library` protocol package and
-Home Assistant's shared `modbus` integration; it never opens a port or socket itself.
+Home Assistant integration for Modbus RTU and Modbus TCP **pressure and level sensors** from
+the Chinese manufacturer **Anhui Qidian Automation Technology Co., Ltd.**
+([qidiansensor.com](https://www.qidiansensor.com)). It uses the published
+`qidian-modbus-library` protocol package and Home Assistant's shared `modbus` integration; it
+never opens a port or socket itself.
 
-![Qidian QDY30A-HF level sensor](https://raw.githubusercontent.com/sergeyastakhov/qidian-modbus-library/main/docs/qdy30a/images/qdy30a-hf.png)
+The integration does not detect a model or firmware version; it talks through the documented
+Qidian protocol family.
 
-*QDY30A-HF photo supplied by the project owner for the protocol library. The QDY30A-B
-Modbus variant has not been tested live.*
+Examples of Qidian sensors reported to use this protocol:
+
+- **QDY30A-HF** — level sensor; the only model used in the live library checks so far.
+- **QDY30A-B** — level sensor variant; documented, not live-tested here.
+- **QDW90A** — pressure sensor; the same protocol is reported online, not live-tested here.
+
+| QDY30A-HF | QDY30A-B | QDW90A |
+|---|---|---|
+| <img src="docs/images/qdy30a-hf.png" width="180" alt="Qidian QDY30A-HF level sensor"> | <img src="docs/images/qdy30a-b.png" width="180" alt="Qidian QDY30A-B level sensor"> | <img src="docs/images/qdw90a.png" width="180" alt="Qidian QDW90A pressure sensor"> |
+
+*Example photographs. Only QDY30A-HF has been live-tested at the protocol-library bench;
+QDY30A-B and QDW90A have not been connected here.*
 
 ## Requirements
 
 - Home Assistant 2026.10.4 or newer
 - `qidian-modbus-library==0.1.0`
 - A serial adapter on the Home Assistant host or a Modbus TCP gateway
-- QDY30A-HF at address 1–255; QDY30A-B is documented but not live-tested
+- A Qidian pressure or level sensor; QDY30A-HF is the live-tested example, QDY30A-B and
+  QDW90A are not live-tested
 
 The integration uses Home Assistant's shared Modbus connection. Do not configure the same
 serial port separately in both this integration and a YAML `modbus:` hub.
@@ -34,7 +48,7 @@ Open **Settings → Devices & services → Add integration → Qidian Modbus**.
 Choose **Serial port** or **Modbus TCP**. The serial defaults are **9600 8N1**, address **1**;
 the TCP default port is **502**. Addresses **1–255** are accepted as documented by Qidian.
 The wizard reads Settings and State before creating an entry and verifies that the address,
-unit code and decimal scale look like a QDY30A. The device has no model or firmware register,
+unit code and decimal scale look like a Qidian sensor using this protocol. The device has no model or firmware register,
 so the check cannot identify the exact model; the device card uses the generic model
 `Pressure/Level Sensor`.
 
@@ -122,8 +136,10 @@ recording the read errors. Typed diagnostic values stay in the device's configur
 - **Writing is limited** to the zero offset, Save and the offset's ordinary State refresh.
   Address, baud rate, parity, measurement range, unit and decimal places are read-only.
 - **Reset is not implemented** in this version.
-- **QDY30A-B is not live-verified** on Modbus. The generic `Pressure/Level Sensor` model is
-  intentional because the protocol has no model or firmware identification register.
+- **Only QDY30A-HF was live-verified.** QDY30A-B and QDW90A have not been connected here;
+  QDW90A compatibility is based on published reports of the same protocol. The generic
+  `Pressure/Level Sensor` model is intentional because the protocol has no model or firmware
+  identification register.
 - **No automatic unit conversion** is performed for pressure units unsupported by HA's
   `device_class=pressure`. Their `device_class` is `None` and the original label is shown.
 - The integration reads State and Settings only through the pinned library.

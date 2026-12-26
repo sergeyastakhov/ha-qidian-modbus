@@ -7,7 +7,7 @@ rules:
     comment: State interval is selectable 5–300 seconds with default 15; Settings are read only with State and at most once a minute.
   brands:
     status: done
-    comment: A neutral Qidian mark is included in brand/; no official logo was available with a confirmed source.
+    comment: The Qidian icon and logo from the official qidiansensor.com site ship in brand/ at the required sizes.
   common-modules:
     status: done
     comment: Shared entity identity lives in entity.py, link helpers in helpers.py and polling in coordinator.py.
@@ -25,7 +25,7 @@ rules:
     comment: The integration exposes no actions.
   docs-high-level-description:
     status: done
-    comment: README describes the Qidian QDY30A integration and its scope.
+    comment: README describes the Chinese Qidian pressure/level sensor integration and its scope.
   docs-installation-instructions:
     status: done
     comment: README explains installation through Marketplace and manual copying.
@@ -109,7 +109,7 @@ rules:
     comment: No custom device classes are introduced.
   docs-known-limitations:
     status: done
-    comment: README lists the read/write scope, QDY30A-B status and unsupported pressure units.
+    comment: README lists the read/write scope, tested QDY30A-HF versus QDY30A-B/QDW90A and unsupported pressure units.
   docs-troubleshooting:
     status: done
     comment: README has a troubleshooting section.

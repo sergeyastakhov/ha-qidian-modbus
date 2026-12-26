@@ -76,8 +76,8 @@ def test_brand_images_have_required_sides() -> None:
     expected = {
         "icon.png": (256, 256),
         "icon@2x.png": (512, 512),
-        "logo.png": (256, 128),
-        "logo@2x.png": (512, 256),
+        "logo.png": (320, 128),
+        "logo@2x.png": (640, 256),
     }
     for name, size in expected.items():
         with Image.open(COMPONENT / "brand" / name) as image:
